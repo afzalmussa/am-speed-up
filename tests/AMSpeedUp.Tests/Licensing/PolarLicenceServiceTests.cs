@@ -329,6 +329,17 @@ public class PolarLicenceServiceTests
     }
 
     [Fact]
+    public void The_shipped_settings_point_at_AM_Softwares_Polar_organisation_and_checkout()
+    {
+        var settings = AppSettings.LoadEmbedded();
+
+        Assert.Equal(Guid.Parse("f3717538-b314-46fb-b7de-cd8c19369c00"), settings.Polar!.OrganizationGuid);
+        Assert.True(settings.Polar.IsConfigured);
+        Assert.True(settings.HasCheckoutUrl);
+        Assert.StartsWith("https://buy.polar.sh/polar_cl_", settings.CheckoutUrl);
+    }
+
+    [Fact]
     public void The_shipped_settings_no_longer_mention_Lemon_Squeezy()
     {
         var settings = AppSettings.LoadEmbedded();
