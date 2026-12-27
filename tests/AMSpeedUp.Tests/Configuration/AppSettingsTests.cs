@@ -79,7 +79,7 @@ public class AppSettingsTests
 
     [Theory]
     [InlineData("https://ko-fi.com/afzalm", true)]
-    [InlineData("https://amsoftware.lemonsqueezy.com/buy/abc", true)]
+    [InlineData("https://buy.polar.sh/polar_cl_abc", true)]
     [InlineData("  https://example.com  ", true)]
     [InlineData("http://example.com", false)]
     [InlineData("ftp://example.com", false)]

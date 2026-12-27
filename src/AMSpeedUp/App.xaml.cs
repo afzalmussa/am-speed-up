@@ -115,7 +115,7 @@ public partial class App : Application
         session.RecordFreeSpace(cleanupScanner.GetSystemDriveSpace());
 
         var licence = new LicenceManager(
-            new LemonSqueezyLicenceService(LemonSqueezyLicenceService.CreateHttpClient(), settings.LemonSqueezy ?? new LemonSqueezySettings()),
+            CreateLicenceService(settings),
             new DpapiLicenceStore(AppPaths.Licence),
             _log,
             DeveloperMode.IsOn());
@@ -216,7 +216,7 @@ public partial class App : Application
             [new CleanupExecutor(runningPrograms, new ActivityStatus(), log)],
             new FileUndoJournal(AppPaths.UndoHistory, log));
         var licence = new LicenceManager(
-            new LemonSqueezyLicenceService(LemonSqueezyLicenceService.CreateHttpClient(), settings.LemonSqueezy ?? new LemonSqueezySettings()),
+            CreateLicenceService(settings),
             new DpapiLicenceStore(AppPaths.Licence),
             log,
             DeveloperMode.IsOn());
@@ -237,6 +237,12 @@ public partial class App : Application
                 Shutdown();
             }
         });
+    }
+
+    private static PolarLicenceService CreateLicenceService(AppSettings settings)
+    {
+        var polar = settings.Polar ?? new PolarSettings();
+        return new PolarLicenceService(PolarLicenceService.CreateHttpClient(polar), polar);
     }
 
     protected override void OnExit(ExitEventArgs e)

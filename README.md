@@ -127,7 +127,7 @@ Going back to a restore point undoes every program and setting change made since
 
 AM Speed Up doesn't collect information about you or your PC, and has no tracking or analytics. It only goes online to:
 
-- **Check a Pro licence key** with Lemon Squeezy, who sell AM Speed Up Pro on AM Software's behalf. Only the key and a random label for the PC are sent.
+- **Check a Pro licence key** with Polar, who sell AM Speed Up Pro on AM Software's behalf. Only the key, AM Software's Polar account id and a random label for the PC are sent.
 - **Download McAfee's or Norton's own removal tool** from their website, if you choose to remove one of them.
 
 Links you click, like "Get help", open in your web browser.
@@ -204,7 +204,17 @@ For testing the app itself on a PC, see [TESTING.md](TESTING.md).
 | `data` | `startup-known.json`: plain descriptions and advice for common startup programs |
 | `assets` | Logo, icon, fonts and the screenshots used in this README |
 
-Licensing is behind `ILicenceService`, with a Lemon Squeezy implementation. The checkout link and store details are in `src/AMSpeedUp.Core/Configuration/appsettings.json`. No API keys or secrets are in the app or this repo: the Lemon Squeezy License API doesn't need one.
+Licensing is behind `ILicenceService`, with a [Polar](https://polar.sh) implementation that uses Polar's customer portal licence key endpoints. Those are made for desktop apps and need no access token, so no API keys or secrets are in the app or this repo. Never add a Polar access token to the app: anyone could pull it out of the exe.
+
+### Setting up Pro sales with Polar
+
+1. In Polar, create a product for AM Speed Up Pro and give it a **License Keys** benefit.
+2. On that benefit, turn on **Limit Activations** and set how many PCs one key covers. The app needs this, because it activates each PC separately. Turning on **Enable user to deactivate instances via Polar** as well lets customers free a PC themselves.
+3. Put these in `src/AMSpeedUp.Core/Configuration/appsettings.json`:
+   - `checkoutUrl`: the product's checkout link. While it's empty, the **Get Pro** button is hidden.
+   - `polar.organizationId`: from **Settings**, then **Identifiers**. While it's empty, keys can't be checked and the app says so.
+   - `polar.benefitId` (optional): the licence key benefit's id. With it, a key for any other AM Software product won't turn on Pro.
+4. To try it without real money, make the same setup on [sandbox.polar.sh](https://sandbox.polar.sh), use those ids and set `polar.sandbox` to `true` in a local build. A test fails if `sandbox` is `true`, so it can't be released that way by mistake.
 
 ### Releases
 
