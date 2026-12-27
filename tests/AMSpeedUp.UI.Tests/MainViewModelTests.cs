@@ -131,12 +131,12 @@ public class MainViewModelTests
     [Fact]
     public void Get_Pro_opens_the_checkout_page()
     {
-        var vm = Create(new AppSettings { CheckoutUrl = "https://am-software.lemonsqueezy.com/checkout/buy/abc" });
+        var vm = Create(new AppSettings { CheckoutUrl = "https://buy.polar.sh/polar_cl_abc" });
 
         Assert.True(vm.CanGetPro);
         vm.GetProCommand.Execute(null);
 
-        Assert.Equal(["https://am-software.lemonsqueezy.com/checkout/buy/abc"], _shell.OpenedUrls);
+        Assert.Equal(["https://buy.polar.sh/polar_cl_abc"], _shell.OpenedUrls);
     }
 
     [Fact]

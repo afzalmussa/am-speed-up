@@ -119,13 +119,15 @@ Tick each one off in test mode, then again for real.
 
 ### Licence and Pro
 
+These need the Polar ids in `appsettings.json` (see "Setting up Pro sales with Polar" in the README). To test without paying, build with the sandbox ids and `"sandbox": true`, then buy a key on the sandbox checkout with one of Polar's test cards. Don't release that build.
+
 - [ ] **Get Pro** opens the checkout page in the browser.
 - [ ] Entering a made-up key says it wasn't recognised, without crashing.
-- [ ] Entering a real key turns the header to Pro and opens up the Pro features.
+- [ ] Entering a real key turns the header to Pro and opens up the Pro features. The licence window says how many PCs the key can be used on.
 - [ ] The log never shows the full key (only the first and last four characters).
 - [ ] Closing and reopening the app keeps Pro.
 - [ ] With the internet switched off (disconnect the VM's network), Pro keeps working.
-- [ ] **Remove this PC** returns the app to the free version and frees the slot in Lemon Squeezy.
+- [ ] **Remove this PC** returns the app to the free version, and the activation disappears from the key in Polar's dashboard.
 - [ ] Activating on more PCs than the key allows gives a clear message.
 
 ### Pro features

@@ -83,7 +83,7 @@ public class LayoutTests
     [InlineData(1.5)]
     public void About_licence_and_message_windows_fit_without_cutting_anything_off(double scale) => WpfHost.Run(() =>
     {
-        var settings = AppSettings.LoadEmbedded();
+        var settings = AppSettings.LoadEmbedded() with { CheckoutUrl = "https://buy.polar.sh/polar_cl_abc" };
         var main = new MainViewModel(new FakeLog(), new FakeShell(), new FakeDialogs(), settings, AppOptions.Default);
         AssertFits(new AboutWindow { DataContext = main }, $"layout-about-{Percent(scale)}", 560, 550, scale);
 
