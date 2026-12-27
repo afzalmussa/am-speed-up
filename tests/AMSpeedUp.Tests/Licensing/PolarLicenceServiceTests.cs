@@ -139,6 +139,17 @@ public class PolarLicenceServiceTests
     }
 
     [Fact]
+    public void A_key_for_AM_Keep_Safe_does_not_turn_on_AM_Speed_Up_Pro()
+    {
+        var shipped = AppSettings.LoadEmbedded().Polar!;
+        var keepSafeKey = Key(benefit: "a7bcfc37-1206-4c92-828c-e2ffe1da0b56");
+        var speedUpKey = Key(benefit: "a3a5e105-a816-442b-9349-849d673c84ba");
+
+        Assert.Equal(LicenceOutcome.WrongProduct, Interpret(HttpStatusCode.OK, Activated(keepSafeKey), Request.Activate, shipped).Outcome);
+        Assert.Equal(LicenceOutcome.Valid, Interpret(HttpStatusCode.OK, Activated(speedUpKey), Request.Activate, shipped).Outcome);
+    }
+
+    [Fact]
     public void Without_a_benefit_id_any_key_from_the_organisation_counts()
     {
         var other = Key(benefit: "00000000-1111-4222-8333-444444444444");
@@ -335,6 +346,9 @@ public class PolarLicenceServiceTests
 
         Assert.Equal(Guid.Parse("f3717538-b314-46fb-b7de-cd8c19369c00"), settings.Polar!.OrganizationGuid);
         Assert.True(settings.Polar.IsConfigured);
+
+        // Every AM Software app shares the organisation, so without this an AM Keep Safe key would turn on Pro.
+        Assert.Equal(Guid.Parse("a3a5e105-a816-442b-9349-849d673c84ba"), settings.Polar.BenefitGuid);
         Assert.True(settings.HasCheckoutUrl);
         Assert.StartsWith("https://buy.polar.sh/polar_cl_", settings.CheckoutUrl);
     }
